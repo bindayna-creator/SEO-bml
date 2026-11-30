@@ -1,0 +1,139 @@
+<!--
+  REPLACES the three hand-written JSON-LD blocks currently on the homepage:
+    - "Organization" (name "Bahrainmedicallab.com", sameAs "https://www.linkedin.com/")
+    - "MedicalBusiness" (contains REPLACE-WITH-PHONE / REPLACE-WITH-EMAIL / REPLACE WITH STREET ADDRESS)
+    - "DiagnosticLab" (telephone "+973-XXXXXXX", broken logo /wp-content/uploads/logo.png)
+  Find where they were added (Elementor HTML widget, header/footer code plugin, or theme functions.php),
+  delete all three, and paste this block once, on the homepage only.
+
+  Yoast already outputs an Organization node with @id https://bahrainmedicallab.com/#organization.
+  Set Yoast > Settings > Site representation to: Organization, name "Bahrain Medical Laboratory",
+  logo = bahrainmedicallab_logo.png, and add the social profile URLs there. The branches below
+  link to that node via parentOrganization, so there is one organization and four locations.
+
+  CONFIRM BEFORE PUBLISHING:
+    - Opening hours. The site currently contradicts itself: old schema said Sun-Thu 07:00-20:00 and
+      Fri 14:00-20:00; the Contact page says Saturday to Thursday 08:00-20:00. The block below uses the
+      Contact page version for the main branch. Add hours for the other branches once known.
+    - Instagram profile URL (the site currently links to a single post, not the profile).
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["MedicalBusiness", "DiagnosticLab"],
+      "@id": "https://bahrainmedicallab.com/#salmaniya",
+      "name": "Bahrain Medical Laboratory – Salmaniya (Main)",
+      "url": "https://bahrainmedicallab.com/",
+      "parentOrganization": { "@id": "https://bahrainmedicallab.com/#organization" },
+      "image": "https://bahrainmedicallab.com/wp-content/uploads/2025/07/bahrainmedicallab_logo.png",
+      "logo": "https://bahrainmedicallab.com/wp-content/uploads/2025/07/bahrainmedicallab_logo.png",
+      "telephone": "+973 1725 5522",
+      "email": "info@bahrainmedicallab.com",
+      "description": "ISO 15189:2022 accredited medical laboratory in Bahrain offering blood tests, hormone and tumour-marker testing, health check packages and home sample collection.",
+      "medicalSpecialty": ["Pathology", "Hematology", "Microbiology"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Flat 1, Bldg 50, Road 2901, Block 329",
+        "addressLocality": "Salmaniya, Manama",
+        "postOfficeBoxNumber": "15770",
+        "addressCountry": "BH"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "08:00",
+          "closes": "20:00"
+        }
+      ],
+      "availableService": [
+        { "@type": "MedicalTest", "name": "General health checkup packages", "url": "https://bahrainmedicallab.com/health-packages/" },
+        { "@type": "MedicalTest", "name": "Pre-marriage checkup", "url": "https://bahrainmedicallab.com/pre-marriage-checkup/" },
+        { "@type": "MedicalTest", "name": "Cancer marker panel", "url": "https://bahrainmedicallab.com/cancer-markers/" },
+        { "@type": "MedicalTest", "name": "Infectious disease screening", "url": "https://bahrainmedicallab.com/infectious-diseases/" }
+      ]
+    },
+    {
+      "@type": ["MedicalBusiness", "DiagnosticLab"],
+      "@id": "https://bahrainmedicallab.com/#riffa",
+      "name": "Bahrain Medical Laboratory – Riffa",
+      "url": "https://bahrainmedicallab.com/",
+      "parentOrganization": { "@id": "https://bahrainmedicallab.com/#organization" },
+      "image": "https://bahrainmedicallab.com/wp-content/uploads/2025/07/bahrainmedicallab_logo.png",
+      "telephone": "+973 1749 1117",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop 103, Bldg 13, Road 23, Block 923",
+        "addressLocality": "Riffa (Bukowarah)",
+        "addressCountry": "BH"
+      }
+    },
+    {
+      "@type": ["MedicalBusiness", "DiagnosticLab"],
+      "@id": "https://bahrainmedicallab.com/#muharraq",
+      "name": "Bahrain Medical Laboratory – Muharraq",
+      "url": "https://bahrainmedicallab.com/",
+      "parentOrganization": { "@id": "https://bahrainmedicallab.com/#organization" },
+      "image": "https://bahrainmedicallab.com/wp-content/uploads/2025/07/bahrainmedicallab_logo.png",
+      "telephone": "+973 1732 5386",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bldg 2582, Road 2651, Block 226",
+        "addressLocality": "Busaiteen, Muharraq",
+        "addressCountry": "BH"
+      }
+    },
+    {
+      "@type": ["MedicalBusiness", "DiagnosticLab"],
+      "@id": "https://bahrainmedicallab.com/#hamad-town",
+      "name": "Bahrain Medical Laboratory – Hamad Town",
+      "url": "https://bahrainmedicallab.com/",
+      "parentOrganization": { "@id": "https://bahrainmedicallab.com/#organization" },
+      "image": "https://bahrainmedicallab.com/wp-content/uploads/2025/07/bahrainmedicallab_logo.png",
+      "telephone": "+973 1744 8999",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop 206, Bldg 3898, Road 371, Block 1203",
+        "addressLocality": "Hamad Town",
+        "addressCountry": "BH"
+      }
+    }
+  ]
+}
+</script>
+
+<!--
+  FAQ block: keep it ONLY on /frequently-asked-questions/ (remove it from the homepage),
+  and make the answers match the visible page text word for word. Corrected answers:
+  the old block said results are sent "by phone and email", while the homepage says WhatsApp.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What medical tests does Bahrain Medical Laboratory offer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We offer blood tests, urine and stool analysis, microbiology cultures, hormone and tumour-marker testing, allergy testing, molecular (PCR) tests and health checkup packages, including the pre-marriage checkup." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to get lab results?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Most routine results are ready within 24 hours and are sent to you on WhatsApp. Specialised tests can take longer; ask our team for the turnaround time of a specific test." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer home sample collection?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can request a home visit online or by calling +973 1725 5522, and our team will collect your sample at your home." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are your branches?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We have four branches in Bahrain: Salmaniya (main), Riffa, Muharraq (Busaiteen) and Hamad Town." }
+    }
+  ]
+}
+</script>
