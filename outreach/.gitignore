@@ -1,0 +1,6 @@
+# This folder holds Sellbird's credentials (.env) and contact data (data/).
+# Ignore everything except the files listed here.
+*
+!.gitignore
+!README.md
+!sellbird.local.yaml

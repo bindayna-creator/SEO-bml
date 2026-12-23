@@ -1,0 +1,65 @@
+# Sellbird settings for Bahrain Medical Laboratory (B2B outreach to employers).
+# This file replaces tools/sellbird/sellbird.yaml; anything left out uses
+# Sellbird's defaults. No passwords or API keys here: those go in outreach/.env.
+#
+# Lines marked CONFIRM are drafts or blanks to settle before sending anything.
+
+persona:
+  name: ""                      # CONFIRM: the real person who signs the emails
+  company: "Bahrain Medical Laboratory"
+  role: "Corporate Health"      # CONFIRM
+  email: ""                     # CONFIRM: the sending mailbox
+  linkedin: ""
+  tone: "professional, warm, concise"
+
+product:
+  name: "Employee health checkups"
+  description: >-
+    ISO 15189:2022 accredited medical laboratory in Bahrain offering blood
+    tests, health check packages and home sample collection.
+  pricing: ""                   # CONFIRM: corporate pricing, if you want it quoted
+  key_benefits:
+    - "ISO 15189:2022 accredited laboratory"
+    - "Four branches in Bahrain"
+    - "Ready-made health check packages, from basic screening to a full checkup"
+  objection_responses: {}
+  offer:
+    primary: "Health check packages for employees"   # CONFIRM
+    goal: "get_reply"
+
+icp:                            # CONFIRM: who you want to reach
+  industries:
+    # The free source (OpenStreetMap) only knows certain trades; these two work.
+    # Hotels, schools, offices etc. need a paid or keyed provider.
+    - "Contractor"
+    - "Restaurant"
+  company_size: "20-500 employees"
+  titles:
+    - "HR Manager"
+    - "Head of Human Resources"
+    - "General Manager"
+    - "Owner"
+  geography:
+    - "Manama, Bahrain"
+  geo_coordinates:
+    "Manama, Bahrain": "26.2235,50.5876,20"   # lat,lng,radius in km: covers Riffa, Muharraq
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"           # gmail | microsoft | smtp
+    max_daily_sends: 10
+    require_approval: true      # every email waits for a person to approve it
+    link_domains: ["bahrainmedicallab.com"]
+  linkedin:
+    enabled: false
+
+usage:
+  quiet_hours:
+    start: "20:00"
+    end: "08:00"
+    timezone: "Asia/Bahrain"
+
+compliance:
+  postal_address: "Flat 1, Bldg 50, Road 2901, Block 329, Salmaniya, Manama, P.O. Box 15770, Bahrain"
+  do_not_contact: []            # existing clients, competitors, anyone who opted out
