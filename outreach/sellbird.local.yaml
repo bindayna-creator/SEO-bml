@@ -1,4 +1,5 @@
-# Sellbird settings for Bahrain Medical Laboratory (B2B outreach to employers).
+# Sellbird settings for Bahrain Medical Laboratory (hospitals, clinics and
+# company HR by email; individuals only when they contact the lab first).
 # This file replaces tools/sellbird/sellbird.yaml; anything left out uses
 # Sellbird's defaults. No passwords or API keys here: those go in outreach/.env.
 #
@@ -7,16 +8,19 @@
 persona:
   name: ""                      # CONFIRM: the real person who signs the emails
   company: "Bahrain Medical Laboratory"
-  role: "Corporate Health"      # CONFIRM
+  role: "Client Relations"      # CONFIRM
   email: ""                     # CONFIRM: the sending mailbox
   linkedin: ""
   tone: "professional, warm, concise"
 
 product:
-  name: "Employee health checkups"
+  name: "Laboratory testing services"
   description: >-
     ISO 15189:2022 accredited medical laboratory in Bahrain offering blood
-    tests, health check packages and home sample collection.
+    tests, hormone and tumour-marker testing, infectious disease screening,
+    health check packages and home sample collection. For hospitals and
+    clinics: a partner laboratory for tests they send out. For company HR
+    teams: health checkups for employees.
   pricing: ""                   # CONFIRM: corporate pricing, if you want it quoted
   key_benefits:
     - "ISO 15189:2022 accredited laboratory"
@@ -24,21 +28,27 @@ product:
     - "Ready-made health check packages, from basic screening to a full checkup"
   objection_responses: {}
   offer:
-    primary: "Health check packages for employees"   # CONFIRM
+    primary: "Outside lab testing for hospitals and clinics, or health checkups for a company's employees"   # CONFIRM both are offered
     goal: "get_reply"
 
 icp:                            # CONFIRM: who you want to reach
   industries:
-    # The free source (OpenStreetMap) only knows certain trades; these two work.
-    # Hotels, schools, offices etc. need a paid or keyed provider.
+    # Worded for the free source (OpenStreetMap), which only knows certain
+    # terms: "Clinical practice" finds clinics, plain "Clinic" finds nothing.
+    # Hospitals can't be searched for: import them (see README.md).
+    - "Clinical practice"
     - "Contractor"
     - "Restaurant"
-  company_size: "20-500 employees"
+  company_size: "10-1000 employees"
   titles:
+    # hospitals and clinics
+    - "Medical Director"
+    - "Laboratory Manager"
+    - "Clinic Manager"
+    - "Procurement Manager"
+    # companies
     - "HR Manager"
     - "Head of Human Resources"
-    - "General Manager"
-    - "Owner"
   geography:
     - "Manama, Bahrain"
   geo_coordinates:
@@ -53,6 +63,16 @@ channels:
     link_domains: ["bahrainmedicallab.com"]
   linkedin:
     enabled: false
+
+writer:
+  email_rules: "email_rules.md"   # what to say to each audience
+
+# Individuals: only people who ask. Off until you have a short interest form
+# that asks no health questions (see README.md); then add its sender address.
+inbound:
+  form_senders: []
+  known_form_tools: false
+  answers_wait_for_approval: true
 
 usage:
   quiet_hours:
