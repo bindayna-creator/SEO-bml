@@ -19,7 +19,7 @@ product:
     ISO 15189:2022 accredited medical laboratory in Bahrain offering blood
     tests, hormone and tumour-marker testing, infectious disease screening,
     health check packages and home sample collection. For hospitals and
-    clinics: a partner laboratory for tests they send out. For company HR
+    clinics: a partner laboratory that accepts samples they send out for testing. For company HR
     teams: health checkups for employees.
   pricing: ""                   # CONFIRM: corporate pricing, if you want it quoted
   key_benefits:
@@ -28,7 +28,7 @@ product:
     - "Ready-made health check packages, from basic screening to a full checkup"
   objection_responses: {}
   offer:
-    primary: "Outside lab testing for hospitals and clinics, or health checkups for a company's employees"   # CONFIRM both are offered
+    primary: "Outside lab testing for hospitals and clinics, or health checkups for a company's employees"
     goal: "get_reply"
 
 icp:                            # CONFIRM: who you want to reach

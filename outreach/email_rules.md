@@ -4,8 +4,9 @@ Decide which audience the recipient belongs to, and use only that audience's mes
 
 ## Hospitals and clinics
 - Talk about being an outside laboratory for tests they don't run in-house.
-- Relevant facts: ISO 15189:2022 accredited; four branches in Bahrain; hormone, tumour-marker and infectious disease testing.
+- Relevant facts: accepts samples from other hospitals and clinics; ISO 15189:2022 accredited; four branches in Bahrain; hormone, tumour-marker and infectious disease testing.
 - Ask one question: which tests do they currently send out, or who handles that?
+- Don't promise sample pickup, turnaround times or specific tests. Offer to have the team confirm them.
 - Never suggest their current laboratory or results are poor.
 
 ## Company HR and management
